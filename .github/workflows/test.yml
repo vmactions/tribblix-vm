@@ -40,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        release: [ "0m39", "0m40", "0m41", "0m41.1"
+        release: [ "0m39", "0m40", "0m41", "0m41.1", "0m41.2"
  ]
         arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
@@ -141,6 +141,24 @@ jobs:
             arch: loongarch64
           - release: "0m41.1"
             arch: armv7
+          - release: "0m41.2"
+            arch: aarch64
+          - release: "0m41.2"
+            arch: riscv64
+          - release: "0m41.2"
+            arch: powerpc64
+          - release: "0m41.2"
+            arch: sparc64
+          - release: "0m41.2"
+            arch: ppc64le
+          - release: "0m41.2"
+            arch: s390x
+          - release: "0m41.2"
+            arch: i386
+          - release: "0m41.2"
+            arch: loongarch64
+          - release: "0m41.2"
+            arch: armv7
           - release: "0m39"
             arch: ""
           - release: "0m40"
@@ -148,6 +166,8 @@ jobs:
           - release: "0m41"
             arch: ""
           - release: "0m41.1"
+            arch: ""
+          - release: "0m41.2"
             arch: ""
 
 
@@ -171,7 +191,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -270,7 +290,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        release: [ "0m39", "0m40", "0m41", "0m41.1"
+        release: [ "0m39", "0m40", "0m41", "0m41.1", "0m41.2"
  ]
         arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
@@ -371,6 +391,24 @@ jobs:
             arch: loongarch64
           - release: "0m41.1"
             arch: armv7
+          - release: "0m41.2"
+            arch: aarch64
+          - release: "0m41.2"
+            arch: riscv64
+          - release: "0m41.2"
+            arch: powerpc64
+          - release: "0m41.2"
+            arch: sparc64
+          - release: "0m41.2"
+            arch: ppc64le
+          - release: "0m41.2"
+            arch: s390x
+          - release: "0m41.2"
+            arch: i386
+          - release: "0m41.2"
+            arch: loongarch64
+          - release: "0m41.2"
+            arch: armv7
 
 
     runs-on: ${{ matrix.runs }}
@@ -385,7 +423,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -540,7 +578,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        release: [ "0m39", "0m40", "0m41", "0m41.1"
+        release: [ "0m39", "0m40", "0m41", "0m41.1", "0m41.2"
  ]
         arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
@@ -641,6 +679,24 @@ jobs:
             arch: loongarch64
           - release: "0m41.1"
             arch: armv7
+          - release: "0m41.2"
+            arch: aarch64
+          - release: "0m41.2"
+            arch: riscv64
+          - release: "0m41.2"
+            arch: powerpc64
+          - release: "0m41.2"
+            arch: sparc64
+          - release: "0m41.2"
+            arch: ppc64le
+          - release: "0m41.2"
+            arch: s390x
+          - release: "0m41.2"
+            arch: i386
+          - release: "0m41.2"
+            arch: loongarch64
+          - release: "0m41.2"
+            arch: armv7
 
 
     runs-on: ${{ matrix.runs }}
@@ -662,7 +718,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -799,7 +855,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         mem: 4096
         debug: true
@@ -866,7 +922,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         mem: 4096
         debug: true
@@ -912,7 +968,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        release: [ "0m39", "0m40", "0m41", "0m41.1"
+        release: [ "0m39", "0m40", "0m41", "0m41.1", "0m41.2"
  ]
         arch: [ "aarch64", "", "riscv64", "powerpc64", "sparc64", "ppc64le", "s390x", "i386", "loongarch64", "armv7"]
         runs: [ "ubuntu-26.04", "ubuntu-26.04-arm"]
@@ -1008,6 +1064,24 @@ jobs:
             arch: loongarch64
           - release: "0m41.1"
             arch: armv7
+          - release: "0m41.2"
+            arch: aarch64
+          - release: "0m41.2"
+            arch: riscv64
+          - release: "0m41.2"
+            arch: powerpc64
+          - release: "0m41.2"
+            arch: sparc64
+          - release: "0m41.2"
+            arch: ppc64le
+          - release: "0m41.2"
+            arch: s390x
+          - release: "0m41.2"
+            arch: i386
+          - release: "0m41.2"
+            arch: loongarch64
+          - release: "0m41.2"
+            arch: armv7
 
 
 
@@ -1022,7 +1096,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1139,7 +1213,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in Tribblix
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1228,7 +1302,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in Tribblix
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1276,7 +1350,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1407,7 +1481,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         mem: 4096
         debug: true
@@ -1474,7 +1548,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         mem: 4096
         debug: true
@@ -1559,7 +1633,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         mem: 4096
         debug: true
@@ -1625,7 +1699,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         mem: 4096
         debug: true
@@ -1704,7 +1778,7 @@ jobs:
     - name: Test in Tribblix
       id: testerr
       continue-on-error: true
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1750,7 +1824,7 @@ jobs:
     - name: Test in Tribblix
       id: testpass
       continue-on-error: true
-      uses: vmactions/tribblix-vm@c9700cee6875cdaddbf4f6538c18378002835072
+      uses: vmactions/tribblix-vm@5b8a64c58af12af7d38fab105f669de448627bc4
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and

@@ -6,3 +6,5 @@
             arch: ""
           - release: "0m41.1"
             arch: ""
+          - release: "0m41.2"
+            arch: ""
