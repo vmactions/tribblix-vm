@@ -191,7 +191,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'sshfs') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -423,7 +423,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'nfs') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -718,7 +718,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'scp') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         envs: 'DEBUG MYTOKEN MYTOKEN2'
         prepare: |
@@ -855,7 +855,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', 'tar') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         mem: 4096
         debug: true
@@ -922,7 +922,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}', '9p') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         mem: 4096
         debug: true
@@ -1096,7 +1096,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')[matrix.arch == '' && 'x86_64' || matrix.arch], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1213,7 +1213,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in Tribblix
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         debug: true
         debug-on-error: ${{ vars.DEBUG_ON_ERROR }}
@@ -1302,7 +1302,7 @@ jobs:
         sparse-checkout-cone-mode: true
     - name: Test in Tribblix
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         arch: ${{ matrix.arch }}
         debug: true
@@ -1350,7 +1350,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         envs: 'MYTOKEN MYTOKEN2'
         prepare: |
@@ -1481,7 +1481,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         mem: 4096
         debug: true
@@ -1548,7 +1548,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         mem: 4096
         debug: true
@@ -1633,7 +1633,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         mem: 4096
         debug: true
@@ -1699,7 +1699,7 @@ jobs:
     - name: Test in Tribblix
       if: ${{ contains(fromJSON('{"x86_64":["rsync","scp","nfs","tar"],"aarch64":[],"riscv64":[],"powerpc64":[],"sparc64":[],"ppc64le":[],"s390x":[],"i386":[],"loongarch64":[],"armv7":[]}')['x86_64'], 'rsync') }}
       id: test
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         mem: 4096
         debug: true
@@ -1778,7 +1778,7 @@ jobs:
     - name: Test in Tribblix
       id: testerr
       continue-on-error: true
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         debug: true
         # A command that EXISTS and fails, rather than `false` or a made-up
@@ -1824,7 +1824,7 @@ jobs:
     - name: Test in Tribblix
       id: testpass
       continue-on-error: true
-      uses: vmactions/tribblix-vm@d1531d81d5b8b50ab16fda852654b7f2c58abdf6
+      uses: vmactions/tribblix-vm@4f5b68ac0c1b0d8152ad0d0706093a026c6a38fc
       with:
         debug: true
         # No `true` and no double quotes: this body runs on every guest, and
