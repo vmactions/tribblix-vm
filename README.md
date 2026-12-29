@@ -238,7 +238,7 @@ The VM is using all the cpu cores of the host by default, you can use `cpu` opti
 
 ## 5. Select release
 
-It uses [the Tribblix 0m41.1](conf/default.release.conf) by default, you can use `release` option to use another version of Tribblix:
+It uses [the Tribblix 0m41.2](conf/default.release.conf) by default, you can use `release` option to use another version of Tribblix:
 
 ```yaml
 ...
